@@ -36,7 +36,6 @@ const remember = (day) => {
 // ---------- load the 25 cards ----------
 
 const grid = document.getElementById('grid');
-const tally = document.getElementById('tally');
 const notice = document.getElementById('notice');
 const cards = new Map();
 
@@ -93,8 +92,6 @@ function refuse(door) {
 
 function renderGrid() {
   grid.replaceChildren(...Array.from({ length: DAYS }, (_, i) => renderDoor(i + 1)));
-  const filled = [...cards.values()].filter((c) => c.filled && !c.error).length;
-  tally.textContent = `${filled} of ${DAYS} doors filled`;
 }
 
 // ---------- the card viewer ----------
