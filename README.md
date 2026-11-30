@@ -24,7 +24,7 @@ You do this by talking to the coding agent in VS Code (Claude Code or Codex). Th
 2. In VS Code, open the Command Palette (`Cmd+Shift+P` on Mac, `Ctrl+Shift+P` on Windows), choose **Git: Clone**, and paste:
 
    ```
-   https://github.com/OWNER/advent-calendar.git
+   https://github.com/antoinedesir/advent_calendar.git
    ```
 
    Pick a folder, then click **Open** when VS Code offers to open the project.
@@ -108,7 +108,7 @@ One-time setup on GitHub:
 3. **Settings → Collaborators**: invite colleagues with the *Write* role, so they can push branches.
 4. **Settings → General**: tick "Allow auto-merge" and allow squash merging only. Leave "Automatically delete head branches" off until the calendar is full: agents use the `door-NN` branches to see which doors are taken.
 5. **Settings → Rules → Rulesets**, new ruleset for `main`: require a pull request before merging, with 0 approvals; require the status check `check`; block force pushes. Add yourself (repository admin) to the bypass list, so you can still merge changes to the website itself.
-6. In `js/calendar.js`, set `REPO_URL` to the repository address. This turns on the "Add your card" links on the website. Replace `OWNER` in the clone address above.
+6. `REPO_URL` in `js/calendar.js` holds the repository address, used by the "Add your card" links on the website. Change it, and the clone address above, if the repository moves.
 
 Day to day there is nothing to do: card pull requests merge themselves when the check passes. What still needs you:
 

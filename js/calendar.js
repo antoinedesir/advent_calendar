@@ -3,9 +3,8 @@ import { DAYS, cardPath, parseCard, renderMarkdown } from './card-format.js';
 // ---------- settings ----------
 
 const YEAR = 2026;
-// Set this to the GitHub repository once it exists, e.g.
-// 'https://github.com/your-name/advent-calendar'. It adds the "add your card" links.
-const REPO_URL = '';
+// The GitHub repository. It is used by the "add your card" links.
+const REPO_URL = 'https://github.com/antoinedesir/advent_calendar';
 
 // ---------- which doors may be opened ----------
 // Door N opens on December N. Everything is unlocked on your own machine
