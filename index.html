@@ -12,6 +12,7 @@
     if (t) document.documentElement.dataset.theme = t;
   } catch {}
 </script>
+<link rel="icon" href="INSEAD.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
@@ -27,6 +28,7 @@
   </button>
 
   <header class="masthead">
+    <img class="logo" src="INSEAD.png" alt="INSEAD" width="64" height="64">
     <h1>Advent Calendar</h1>
     <p class="tagline">Gifted to you by AI workshop participants</p>
   </header>
@@ -34,10 +36,6 @@
   <p class="notice" id="notice" hidden></p>
 
   <main class="grid" id="grid" aria-label="The 25 doors"></main>
-
-  <footer class="footer">
-    <p>A door opens each day until 25 December. Every card is one file, written by one colleague and merged through a pull request.</p>
-  </footer>
 </div>
 
 <dialog id="viewer" aria-label="Card">
