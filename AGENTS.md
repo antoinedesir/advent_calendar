@@ -9,7 +9,7 @@ The person you are working with is probably new to Git, the terminal and Markdow
 - Change only `cards/NN.md`. Do not touch any other file, even to fix something. If something else looks broken, tell the person to report it to Antoine.
 - Never create, rename or delete a card file. The 25 files already exist; you fill one in.
 - One card per branch and per pull request.
-- Never commit or push to `main`. Never force-push. Never merge a pull request yourself, and never try to get around a failing check: you only switch on auto-merge, and GitHub merges when the check passes.
+- Never commit or push to `main`. Never force-push. Never merge a pull request yourself, and never try to get around a failing check: the check merges card pull requests by itself when it passes.
 - Do not commit or push until the person asks you to.
 
 ## When the person says "I want to fill in card number NN"
@@ -118,9 +118,9 @@ Then tell them the card is ready, and that they can ask you to push it when they
    If the push is rejected because `door-NN` already exists on GitHub with different content, a colleague pushed the same door first. Do not pull, merge or rebase that branch, and never push onto it: it is their card and their pull request. Follow "If the door was taken".
 
    If the push fails because they are not signed in, help them sign in to GitHub (the VS Code sign-in prompt, or `gh auth login`). If it fails because they have no permission, they must ask Antoine to add them to the repository.
-5. Open the pull request, titled `Door NN: <title of the paper>`, and switch on auto-merge.
-   - If `gh` is installed and signed in: `gh pr create`, then `gh pr merge --auto --squash`.
-   - Otherwise give them the link `https://github.com/<owner>/<repo>/pull/new/door-NN` (take owner and repo from `git remote get-url origin`) and tell them to click **Create pull request**, then **Enable auto-merge**, then **Confirm auto-merge**.
+5. Open the pull request, titled `Door NN: <title of the paper>`. Do not merge it and do not switch on auto-merge: the check merges it by itself when it passes.
+   - If `gh` is installed and signed in: `gh pr create`.
+   - Otherwise give them the link `https://github.com/<owner>/<repo>/pull/new/door-NN` (take owner and repo from `git remote get-url origin`) and tell them to click **Create pull request**, and nothing else.
 6. Tell them what happens next: an automatic check runs for about a minute. If it passes, GitHub merges the card by itself and it appears on the website a minute or two later. If it fails, nothing is merged, and they can come back and ask you to fix it.
 
 Finish by returning to `main` (`git switch main`), so the next card starts from the right place.

@@ -55,7 +55,7 @@ When you are happy, tell the agent:
 
 > Push my card
 
-The agent commits your card, pushes it to GitHub, opens a pull request and switches on auto-merge. If it cannot do that itself, it gives you a link where you click **Create pull request**, then **Enable auto-merge**.
+The agent commits your card, pushes it to GitHub and opens a pull request. If it cannot do that itself, it gives you a link where you click **Create pull request**. That is all: there is no merge button to press.
 
 A check runs for about a minute. If it passes, your card is merged and appears on the website. If it fails, nothing is merged: ask your agent to fix it.
 
@@ -88,7 +88,7 @@ You asked for two things; here is what happened in Git terms.
 | "Push my card" | `git add`, `git commit` | Record your change, with a message |
 | | `git push` | Send your card to GitHub |
 | | opens a pull request | Ask for your branch to be merged into `main` |
-| | enables auto-merge | Let GitHub merge it as soon as the check passes |
+| | (nothing) | The check merges it by itself as soon as it passes |
 
 Prefer to do it by hand? The same steps work in a terminal, and the card format is described in [AGENTS.md](AGENTS.md).
 
@@ -106,7 +106,7 @@ One-time setup on GitHub:
 1. Create the repository and push this folder to `main`.
 2. **Settings → Pages**: deploy from the `main` branch, folder `/ (root)`.
 3. **Settings → Collaborators**: invite colleagues with the *Write* role, so they can push branches.
-4. **Settings → General**: tick "Allow auto-merge" and allow squash merging only. Leave "Automatically delete head branches" off until the calendar is full: agents use the `door-NN` branches to see which doors are taken.
+4. **Settings → General**: allow squash merging (the check workflow merges card pull requests by squashing them; auto-merge is not needed). Leave "Automatically delete head branches" off until the calendar is full: agents use the `door-NN` branches to see which doors are taken.
 5. **Settings → Rules → Rulesets**, new ruleset for `main`: require a pull request before merging, with 0 approvals; require the status check `check`; block force pushes. Add yourself (repository admin) to the bypass list, so you can still merge changes to the website itself.
 6. `REPO_URL` in `js/calendar.js` holds the repository address, used by the "Add your card" links on the website. Change it, and the clone address above, if the repository moves.
 
