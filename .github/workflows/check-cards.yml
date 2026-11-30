@@ -2,6 +2,7 @@ name: Check cards
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
   push:
     branches: [main]
 
@@ -24,3 +25,23 @@ jobs:
       - name: Check all cards and this pull request
         if: github.event_name == 'pull_request'
         run: node scripts/check-cards.js --base "origin/${{ github.base_ref }}"
+
+  # Merge card pull requests once the check has passed, so nobody has to
+  # click "Merge" or "Enable auto-merge". Runs only when "check" succeeded,
+  # only for door-NN branches of this repository (not forks), and not for drafts.
+  merge:
+    needs: check
+    if: >-
+      github.event_name == 'pull_request' &&
+      startsWith(github.head_ref, 'door-') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ github.event.pull_request.number }}" --squash --repo "${{ github.repository }}"
