@@ -4,7 +4,8 @@
 export const DAYS = 25;
 export const MAX_BODY = 700; // characters, so the text fits on a card
 
-export const FIELDS = ['from', 'title', 'by', 'year', 'link'];
+export const FIELDS = ['from', 'title', 'by', 'year', 'link', 'image'];
+export const IMAGE_PATH = /^images\/[\w.-]+\.(?:jpe?g|png|webp)$/i;
 
 const pad = (day) => String(day).padStart(2, '0');
 export const cardPath = (day) => `cards/${pad(day)}.md`;
@@ -18,6 +19,7 @@ export const cardPath = (day) => `cards/${pad(day)}.md`;
  *   by: A. Author and B. Author   <- the authors of the paper
  *   year: 1970
  *   link: https://example.org     <- optional
+ *   image: images/19.jpg          <- optional, a picture in images/
  *   ---
  *   The main insight of the paper, in Markdown.
  *
@@ -66,6 +68,9 @@ export function validateCard(card) {
     if (!card.year) problems.push('"year" is empty: give the year of the paper');
   }
   if (!card.body) problems.push('the card has no text under the header: add a few sentences');
+  if (card.image && !IMAGE_PATH.test(card.image)) {
+    problems.push('"image" must be a picture in the images folder, like images/19.jpg');
+  }
   if (card.body.length > MAX_BODY) {
     problems.push(`the text is ${card.body.length} characters long; the limit is ${MAX_BODY}`);
   }
