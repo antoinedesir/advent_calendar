@@ -356,6 +356,12 @@ a:focus-visible, button:focus-visible {
   line-height: 1.4;
   color: var(--ink);
 }
+/* a picture on a card, edge to edge */
+.back .picture {
+  display: block;
+  margin: 1rem calc(-1 * clamp(1.4rem, 5vw, 2.1rem)) 0;
+}
+.back .picture img { display: block; width: 100%; height: auto; }
 /* a message card: no paper, just the text */
 .back-content.is-message .text {
   margin-top: 1.4rem;

@@ -1,4 +1,4 @@
-import { DAYS, cardPath, parseCard, renderMarkdown } from './card-format.js';
+import { DAYS, IMAGE_PATH, cardPath, parseCard, renderMarkdown } from './card-format.js';
 
 // ---------- settings ----------
 
@@ -132,6 +132,18 @@ function fillBack(day) {
   if (card.title) back.append(el('h2', '', card.title));
   const byline = [card.by, card.year].filter(Boolean).join(' · ');
   if (byline) back.append(el('p', 'byline', byline));
+  if (IMAGE_PATH.test(card.image)) {
+    const a = el('a', 'picture');
+    a.href = card.image;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.title = 'See the picture full size';
+    const img = el('img');
+    img.src = card.image;
+    img.alt = card.body.replace(/[*_>]/g, '').slice(0, 120);
+    a.append(img);
+    back.append(a);
+  }
   const body = el('div', 'text');
   body.innerHTML = renderMarkdown(card.body); // renderMarkdown escapes all HTML
   back.append(body);
