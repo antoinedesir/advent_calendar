@@ -20,6 +20,9 @@ export const cardPath = (day) => `cards/${pad(day)}.md`;
  *   link: https://example.org     <- optional
  *   ---
  *   The main insight of the paper, in Markdown.
+ *
+ * A card with no title, by and year is a message card: only the text (and
+ * the optional link) is shown, signed by "from".
  */
 export function parseCard(text) {
   const source = text.replace(/^\uFEFF/, '');
@@ -45,6 +48,7 @@ export function parseCard(text) {
   const card = { body, unknown };
   for (const key of FIELDS) card[key] = fields[key] || '';
   card.filled = Boolean(body || FIELDS.some((key) => card[key]));
+  card.message = card.filled && !card.title && !card.by && !card.year;
   return card;
 }
 
@@ -56,10 +60,12 @@ export function validateCard(card) {
   );
   if (!card.filled) return problems;
   if (!card.from) problems.push('"from" is empty: sign your card with your name');
-  if (!card.title) problems.push('"title" is empty: give the title of the paper');
-  if (!card.by) problems.push('"by" is empty: give the authors of the paper');
-  if (!card.year) problems.push('"year" is empty: give the year of the paper');
-  if (!card.body) problems.push('the card has no text under the header: add a few sentences on the main insight');
+  if (!card.message) {
+    if (!card.title) problems.push('"title" is empty: give the title of the paper');
+    if (!card.by) problems.push('"by" is empty: give the authors of the paper');
+    if (!card.year) problems.push('"year" is empty: give the year of the paper');
+  }
+  if (!card.body) problems.push('the card has no text under the header: add a few sentences');
   if (card.body.length > MAX_BODY) {
     problems.push(`the text is ${card.body.length} characters long; the limit is ${MAX_BODY}`);
   }

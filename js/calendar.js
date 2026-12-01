@@ -112,6 +112,7 @@ const el = (tag, className, text) => {
 function fillBack(day) {
   const card = cards.get(day);
   back.replaceChildren();
+  back.classList.toggle('is-message', Boolean(card && card.message && !card.error));
   if (!card || card.error || !card.filled) {
     back.append(
       el('p', 'eyebrow', `Dec ${day}`),
